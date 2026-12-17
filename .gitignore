@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+# 만든 열쇠·해독표·결과물은 올리지 않기
+*.key
+*.pub
+*sheet*.txt
+out/

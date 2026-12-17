@@ -1,0 +1,4 @@
+cryptography>=46
+argon2-cffi>=23.1
+Pillow>=10
+reedsolo>=1.7
