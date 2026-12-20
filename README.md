@@ -1,3 +1,5 @@
+[한국어](README.md) | [English](README.en.md) | [简体中文](README.zh.md)
+
 # nansu-broadcast · 난수방송 암호 놀이 도구
 
 "459페지 35번, 913페지 55번…" 같은 **난수방송 꼴의 암호문을 만들고 푸는** 파이썬 프로그램입니다.
@@ -195,7 +197,3 @@ JPEG 재압축, 난수표 재사용의 약점도 시험으로 보여 줍니다.
 ## 라이선스
 
 MIT
-
-## 관련 저장소 (함께 보기)
-
-- **[밤빛 단파 난수방송국 · 실무용 CSPRNG 난수 도구 (`ohhyeongeun/korean-numbers-station-booklet`)](https://github.com/ohhyeongeun/korean-numbers-station-booklet)** — 설치 없이 브라우저에서 바로 여는 단일 HTML 레트로 단파 난수 생성기, 스파이 전달책(오락용 창작물), 그리고 CSPRNG 기반 실무 난수·토큰·SHA-256 검증 도구 (MIT).
