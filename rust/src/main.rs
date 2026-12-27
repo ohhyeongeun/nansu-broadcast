@@ -4,23 +4,33 @@ use std::time::Instant;
 
 pub fn chain_addition(seed: &[u8], out_len: usize) -> Vec<u8> {
     assert!(!seed.is_empty());
-    let mut out = Vec::with_capacity(out_len);
-    out.extend_from_slice(&seed[..seed.len().min(out_len)]);
-    let lag = seed.len();
-    let mut i = 0usize;
-    while out.len() < out_len {
-        let next = (out[i] + out[i + 1.min(lag - 1)]) % 10;
-        out.push(next);
-        i += 1;
+    let off = 1.min(seed.len() - 1);
+    let mut buf = Vec::with_capacity(seed.len() + out_len);
+    buf.extend_from_slice(seed);
+    for i in 0..out_len {
+        let next = (buf[i] + buf[i + off]) % 10;
+        buf.push(next);
     }
-    out
+    buf.split_off(seed.len())
 }
 
 pub fn otp_encrypt(plain: &[u8], key: &[u8]) -> Vec<u8> {
+    assert!(
+        key.len() >= plain.len(),
+        "key length ({}) must be at least plaintext length ({})",
+        key.len(),
+        plain.len()
+    );
     plain.iter().zip(key.iter()).map(|(&p, &k)| (p + k) % 10).collect()
 }
 
 pub fn otp_decrypt(cipher: &[u8], key: &[u8]) -> Vec<u8> {
+    assert!(
+        key.len() >= cipher.len(),
+        "key length ({}) must be at least ciphertext length ({})",
+        key.len(),
+        cipher.len()
+    );
     cipher.iter().zip(key.iter()).map(|(&c, &k)| (c + 10 - k) % 10).collect()
 }
 
@@ -51,5 +61,30 @@ mod tests {
         let enc = otp_encrypt(&plain, &key);
         let dec = otp_decrypt(&enc, &key);
         assert_eq!(dec, plain);
+    }
+
+    #[test]
+    fn test_chain_addition_excludes_seed_matches_python() {
+        assert_eq!(
+            chain_addition(&[1, 2, 3, 4, 5], 10),
+            vec![3, 5, 7, 9, 8, 8, 2, 6, 7, 6]
+        );
+    }
+
+    #[test]
+    fn test_chain_addition_zero_length() {
+        assert_eq!(chain_addition(&[1, 2, 3, 4, 5], 0), Vec::<u8>::new());
+    }
+
+    #[test]
+    #[should_panic(expected = "key length (2) must be at least plaintext length (3)")]
+    fn test_otp_encrypt_rejects_short_key() {
+        otp_encrypt(&[1, 2, 3], &[4, 5]);
+    }
+
+    #[test]
+    #[should_panic(expected = "key length (2) must be at least ciphertext length (3)")]
+    fn test_otp_decrypt_rejects_short_key() {
+        otp_decrypt(&[5, 7, 9], &[4, 5]);
     }
 }
