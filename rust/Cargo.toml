@@ -1,0 +1,31 @@
+[package]
+name = "nansu-broadcast"
+version = "0.1.0"
+edition = "2021"
+description = "Numbers-station style cipher CLI: Korean jamo codebook & checkerboard, chain addition & OTP, Argon2id/AEAD & X25519+ML-KEM-768 hybrid crypto, PNG LSB steganography, and MFSK WAV with Reed-Solomon ECC."
+license = "MIT"
+
+[[bin]]
+name = "nansu"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+crc32fast = "1.5"
+flate2 = "1.1"
+hkdf = "0.12"
+rand = "0.8"
+regex = "1"
+ring = "0.17"
+serde_json = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = 3
