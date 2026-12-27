@@ -1,0 +1,30 @@
+// Uncompiled experimental stub following anthropics/rattle contract syntax.
+
+#[total]
+#[never_panics]
+pub fn otp_add_mod10(plain: u8, key: u8) -> u8
+    requires plain <= 9 && key <= 9,
+    ensures result <= 9,
+    ensures ((result + 10 - key) % 10) == plain,
+{
+    (plain + key) % 10
+}
+
+#[total]
+#[never_panics]
+pub fn otp_sub_mod10(cipher: u8, key: u8) -> u8
+    requires cipher <= 9 && key <= 9,
+    ensures result <= 9,
+    ensures ((result + key) % 10) == cipher,
+{
+    (cipher + 10 - key) % 10
+}
+
+#[total]
+#[never_panics]
+pub fn chain_step(a: u8, b: u8) -> u8
+    requires a <= 9 && b <= 9,
+    ensures result <= 9,
+{
+    (a + b) % 10
+}
