@@ -8,3 +8,5 @@ dist/
 *.pub
 *sheet*.txt
 out/
+
+rust/target/
