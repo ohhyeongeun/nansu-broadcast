@@ -24,9 +24,15 @@ button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
 <script>
 const digits = s => s.replace(/[^0-9]/g, '').split('').map(Number);
 const chain = (seed, n) => {
-  const o = seed.slice(0, n); let i = 0;
-  while (o.length < n) { o.push((o[i] + o[i + (seed.length > 1 ? 1 : 0)]) % 10); i++; }
-  return o;
+  const buf = seed.slice();
+  const out = [];
+  const off = seed.length > 1 ? 1 : 0;
+  for (let i = 0; i < n; i++) {
+    const d = (buf[i] + buf[i + off]) % 10;
+    buf.push(d);
+    out.push(d);
+  }
+  return out;
 };
 const fmt5 = a => a.join('').replace(/(.{5})/g, '$1 ').trim();
 function run(sign) {
